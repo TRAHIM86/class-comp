@@ -11,11 +11,14 @@ import { ThemeProvider } from './store/ThemeContext';
 export const App = () => {
   const queryClient = new QueryClient();
 
+  // меняем на условный путь (для next + GH)
+  const basename = process.env.NODE_ENV === 'production' ? '/class-comp' : '';
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className={app}>
         <ThemeProvider>
-          <BrowserRouter basename="/class-comp/">
+          <BrowserRouter basename={basename}>
             <Navigation />
 
             <Routes>
