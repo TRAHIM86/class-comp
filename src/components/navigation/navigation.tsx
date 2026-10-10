@@ -1,24 +1,19 @@
-import { NavLink } from 'react-router-dom';
-import type { NavLinkRenderProps } from 'react-router-dom';
-import { boldText } from '../../styles/styles';
+'use client';
+
 import { Btn } from '../../ui/btn';
 import { useContext } from 'react';
 import { ThemeContext } from '../../store/ThemeContext';
 
-export const Navigation = () => {
-  const styleNavLink = ({ isActive }: NavLinkRenderProps) =>
-    isActive ? boldText : '';
+import { NavItem } from './navItem';
 
+export const Navigation = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
     <nav className="flex gap-5">
-      <NavLink to="/" className={styleNavLink}>
-        HOME
-      </NavLink>
-      <NavLink to="/about" className={styleNavLink}>
-        ABOUT
-      </NavLink>
+      <NavItem href="/">HOME</NavItem>
+
+      <NavItem href="/about">ABOUT</NavItem>
 
       <Btn
         btnText={theme === 'dark' ? 'ligth' : 'dark'}

@@ -1,7 +1,10 @@
+'use client';
+
 import { useState } from 'react';
 import { result_table, result_block, title_item } from '../../styles/styles';
 import type { PeopleResponse } from '../../types';
-import { Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Outlet, /*useNavigate,s*/ useParams } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useStore } from '../../store/store';
 import { Btn } from '../../ui/btn';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -30,7 +33,7 @@ export const TableResult = ({ heroes }: { heroes: PeopleResponse }) => {
   });
 
   const params = useParams();
-  const navigate = useNavigate();
+  const navigate = useRouter();
 
   // текущий id героя для описания
   const [currentHeroId, setCurrentHeroId] = useState<number>(
@@ -38,7 +41,7 @@ export const TableResult = ({ heroes }: { heroes: PeopleResponse }) => {
   );
 
   if (params.heroId && isNaN(Number(params.heroId))) {
-    navigate('/1');
+    navigate.push('/1');
     return null;
   }
 
@@ -49,7 +52,7 @@ export const TableResult = ({ heroes }: { heroes: PeopleResponse }) => {
     const heroId = Number(stringData.split('/').filter(Boolean).pop()) || 0;
     setCurrentHeroId(heroId);
 
-    navigate(`/${currentPage}/${heroId}`);
+    navigate.push(`/${currentPage}/${heroId}`);
     imitateMutation.mutate(heroId);
     return heroId;
   }

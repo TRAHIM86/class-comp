@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 // кастомный хук - принимает ключ для get в localStorage
@@ -11,13 +13,19 @@ export const useLocalStorage = (
   emptyStr: string = ''
 ): [string, (newValue: string) => void] => {
   const [value, setValue] = useState(() => {
-    const dataLS = localStorage.getItem(key);
+    const dataLS =
+      // проверка на window длобавлена чтобы не упал на сервере
+      typeof window === 'undefined' ? emptyStr : localStorage.getItem(key);
     return dataLS || emptyStr;
   });
 
   const setStoredValue = (newValue: string) => {
     setValue(newValue);
-    localStorage.setItem(key, newValue);
+
+    // проверка на window длобавлена чтобы не упал на сервере
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(key, newValue);
+    }
   };
 
   return [value, setStoredValue];

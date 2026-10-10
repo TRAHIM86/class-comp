@@ -74,3 +74,9 @@ export type ThemeContextType = {
   theme: string;
   toggleTheme: () => void;
 };
+
+// тип для сылок навигации
+export type LinkType = {
+  href: string;
+  children: React.ReactNode;
+};
