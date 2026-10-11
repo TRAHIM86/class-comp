@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { MainPage } from '../pages/mainPage';
+import { MainPage } from '../views/mainPage';
 import userEvent from '@testing-library/user-event';
 import { container1280 } from '../styles/styles';
 import { imitateError } from './test-utils/imitateError';

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { MainPage } from '../../pages/mainPage';
+import { MainPage } from '../../views/mainPage';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';

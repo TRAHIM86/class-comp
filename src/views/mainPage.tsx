@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useContext, useState } from 'react';
+import React, { ReactNode, useContext, useState } from 'react';
 import {
   container1280,
   container1280_ligth,
@@ -20,7 +20,7 @@ import { ErrorResponse } from '../components/error/errorResponse';
 import { ThemeContext } from '../store/ThemeContext';
 import { useQuery } from '@tanstack/react-query';
 
-export const MainPage = () => {
+export const MainPage = ({ children }: { children: ReactNode }) => {
   const { theme } = useContext(ThemeContext);
 
   const params = useParams();
@@ -136,7 +136,9 @@ export const MainPage = () => {
             renderError={renderError}
             errorRequest={errorRequest}
             data-testid="result"
-          />
+          >
+            {children}
+          </Result>
           <Pagination
             countPages={countPages}
             currentPage={currentPage}

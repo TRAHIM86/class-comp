@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, waitFor, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HeroData } from '../components/heroData/heroData';
-import { MainPage } from '../pages/mainPage';
+import { MainPage } from '../views/mainPage';
 import Requests from '../requests';
 import { vi } from 'vitest';
 import { heroes } from './test-utils/dataForTests';

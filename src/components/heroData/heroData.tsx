@@ -1,4 +1,7 @@
-import { useNavigate, useParams } from 'react-router-dom';
+'use client';
+
+//import { useNavigate, useParams } from 'react-router-dom';
+import { useRouter, useParams } from 'next/navigation';
 import Requests from '../../requests';
 import { Loading } from '../loading/loading';
 import { ErrorBoundary } from '../error/errorBoundary';
@@ -7,9 +10,10 @@ import { ErrorResponse } from '../error/errorResponse';
 import { useQuery } from '@tanstack/react-query';
 
 export const HeroData = () => {
-  const params = useParams();
+  // в параметрах вернется объек с полем "heroId"
+  const params = useParams<{ heroId: string }>();
   console.log('PARAMS:', params);
-  const navigate = useNavigate();
+  const navigate = useRouter();
 
   const heroId = params.heroId || undefined;
 
@@ -53,7 +57,7 @@ export const HeroData = () => {
             <Btn
               btnText="HIDE"
               disabled={isLoading}
-              onClickFunc={() => navigate('..')}
+              onClickFunc={() => navigate.push('..')}
             />
             <Btn btnText="Update" onClickFunc={updateHeroData} />
           </div>

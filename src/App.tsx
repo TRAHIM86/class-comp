@@ -1,11 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MainPage } from './pages/mainPage';
+import { MainPage } from './views/mainPage';
 import { app } from './styles/styles';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Navigation } from './components/navigation/navigation';
 import { HeroData } from './components/heroData/heroData';
-import { ErrorPage404 } from './pages/errorPage404';
-import { About } from './pages/about';
+import { ErrorPage404 } from './views/errorPage404';
+import { About } from './views/about';
 import { ThemeProvider } from './store/ThemeContext';
 
 export const App = () => {

@@ -1,15 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { result_table, result_block, title_item } from '../../styles/styles';
 import type { PeopleResponse } from '../../types';
-import { Outlet, /*useNavigate,s*/ useParams } from 'react-router-dom';
+import { /*Outlet,*/ /*useNavigate,s*/ useParams } from 'react-router-dom';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../../store/store';
 import { Btn } from '../../ui/btn';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const TableResult = ({ heroes }: { heroes: PeopleResponse }) => {
+export const TableResult = ({
+  heroes,
+  children,
+}: {
+  heroes: PeopleResponse;
+  children: ReactNode;
+}) => {
   const selectedHeroes = useStore((state) => state.selectedHeroes);
   const toggleSelectHero = useStore((state) => state.toggleSelectHero);
   const clearSelected = useStore((state) => state.clearSelected);
@@ -94,7 +100,7 @@ export const TableResult = ({ heroes }: { heroes: PeopleResponse }) => {
           })}
         </div>
 
-        {currentHeroId ? <Outlet /> : null}
+        {currentHeroId ? children : null}
       </div>
       {!!selectedHeroes.length && (
         <div className="flex flex-col items-center border-1 border-red-700 sticky bottom-0 bg-black">
