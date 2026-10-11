@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+/*import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MainPage } from './views/mainPage';
 import { app } from './styles/styles';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
@@ -44,4 +44,4 @@ export const App = () => {
   );
 };
 
-export default App;
+export default App;*/

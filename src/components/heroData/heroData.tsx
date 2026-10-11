@@ -1,7 +1,7 @@
 'use client';
 
 //import { useNavigate, useParams } from 'react-router-dom';
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import Requests from '../../requests';
 import { Loading } from '../loading/loading';
 import { ErrorBoundary } from '../error/errorBoundary';
@@ -11,11 +11,14 @@ import { useQuery } from '@tanstack/react-query';
 
 export const HeroData = () => {
   // в параметрах вернется объек с полем "heroId"
-  const params = useParams<{ heroId: string }>();
-  console.log('PARAMS:', params);
+  const params = useParams<{ pageId: string; heroId: string }>();
+  const currentPage = params.pageId || 1;
   const navigate = useRouter();
 
   const heroId = params.heroId || undefined;
+
+  const searchParams = useSearchParams();
+  const searchStr = searchParams.get('search') || '';
 
   const {
     data: heroData,
@@ -40,7 +43,7 @@ export const HeroData = () => {
   }
 
   return (
-    <div className="flex items-center flex-1 border-2 border-green-300">
+    <div className="flex items-center flex-1 border-1 border-gray-300">
       {isLoading ? (
         <div className="flex items-center justify-center w-full">
           <Loading quantity={5} />
@@ -49,15 +52,17 @@ export const HeroData = () => {
         <ErrorResponse />
       ) : (
         <ErrorBoundary>
-          <div className="flex flex-col px-5">
-            <div>Name : {heroData?.name}</div>
-            <div>Gender : {heroData?.gender}</div>
-            <div>Birth year : {heroData?.birth_year}</div>
-            <div>Height : {heroData?.height}</div>
+          <div className="flex flex-col px-5 w-full gap-1">
+            <div className="text-xl">Name : {heroData?.name}</div>
+            <div className="text-xl">Gender : {heroData?.gender}</div>
+            <div className="text-xl">Birth year : {heroData?.birth_year}</div>
+            <div className="text-xl">Height : {heroData?.height}</div>
             <Btn
               btnText="HIDE"
               disabled={isLoading}
-              onClickFunc={() => navigate.push('..')}
+              onClickFunc={() =>
+                navigate.push(`/${currentPage}?search=${searchStr}`)
+              }
             />
             <Btn btnText="Update" onClickFunc={updateHeroData} />
           </div>

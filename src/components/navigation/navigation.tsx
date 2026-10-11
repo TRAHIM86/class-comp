@@ -10,7 +10,7 @@ export const Navigation = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <nav className="flex gap-5">
+    <nav className="flex items-center gap-5 p-2">
       <NavItem href="/">HOME</NavItem>
 
       <NavItem href="/about">ABOUT</NavItem>
