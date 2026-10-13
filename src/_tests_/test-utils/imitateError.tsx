@@ -3,6 +3,7 @@ import { MainPage } from '../../views/mainPage';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
+import { expect } from 'vitest';
 
 export async function imitateError(btnName: string, getText: string) {
   const queryClientTest = new QueryClient();

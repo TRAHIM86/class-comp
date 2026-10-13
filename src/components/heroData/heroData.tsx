@@ -31,6 +31,7 @@ export const HeroData = () => {
       if (!heroId) return null;
       return Requests.getHeroData(heroId);
     },
+    staleTime: Number(process.env.NEXT_PUBLIC_CACHE_TTL),
   });
 
   if (error) return <div>Sorry some error: {error.message}</div>;

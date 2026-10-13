@@ -1,5 +1,40 @@
 import { HeroData } from '../../../components/heroData/heroData';
+import Requests from '../../../requests';
+import { getQueryClient } from '../../get-query-client';
+import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 
-export default function Page() {
-  return <HeroData />;
+// длобавил async т.к. префетч -асинхронный
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ pageId: string; heroId: string }>;
+}) {
+  // params передаются самим next автоматически, асинхронно
+  const { heroId } = await params;
+
+  // временный queryClient на сервере. Нужен на
+  // время HTTP-запроса
+  const queryClient = getQueryClient();
+
+  // префетч данных героя. Асинхроный!
+  // queryKey — такой же!!! как в HeroData: ['heroData', heroId]
+  // queryFn — такая же!!! функция, как в HeroData
+
+  await queryClient.prefetchQuery({
+    queryKey: ['heroData', heroId],
+    queryFn: () => {
+      if (!heroId) return null;
+      return Requests.getHeroData(heroId);
+    },
+    staleTime: Number(process.env.NEXT_PUBLIC_CACHE_TTL),
+  });
+
+  // HydrationBoundary - перекидывает данные query из сервера
+  // в клиентский кэш с такмими же ключами
+  // dehydrate - функция преобразует queryClient в нужный формат
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <HeroData />
+    </HydrationBoundary>
+  );
 }

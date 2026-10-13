@@ -1,6 +1,8 @@
 import { useStore } from '../store/store';
 import { useLocalStorage } from './useLocalStorage';
 
+// кастомный. возвращает строку поиска, текущую страницу и функцию
+// для запуска поиска
 export const usePeopleSearch = () => {
   // state search для поиска
   const [searchValue, setSearchValue] = useLocalStorage('searchStr', '');
@@ -12,7 +14,7 @@ export const usePeopleSearch = () => {
   const currentPage = useStore((state) => state.currentPage);
   const setCurrentPage = useStore((state) => state.setCurrentPage);
 
-  // функция обновить поиск и страницу
+  // функция обновить поиск и страницу (сброс на первую страницу)
   function handleSearch(value: string) {
     /*if (searchValue.trim() === inputValue.trim()) {
       console.log('Please enter new data for search');
