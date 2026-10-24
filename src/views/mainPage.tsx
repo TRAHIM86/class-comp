@@ -7,7 +7,7 @@ import { Result } from '../components/result-bottom/results';
 import { Search } from '../components/search-top/search';
 
 import { Loading } from '../components/loading/loading';
-import { ErrorBoundary } from '../components/error/errorBoundary';
+//import { ErrorBoundary } from '../components/error/errorBoundary';
 
 import { Pagination } from '../components/pagination/pagination';
 //import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -67,7 +67,7 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
       ) : people?.peopleArr.length === 0 ? (
         <ErrorResponse />
       ) : (
-        <ErrorBoundary>
+        <div>
           <Result
             heroes={people}
             error={error}
@@ -78,7 +78,7 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
             {children}
           </Result>
           <Pagination countPages={countPages} />
-        </ErrorBoundary>
+        </div>
       )}
 
       <div data-testid="error-block" className={errorBlock}>

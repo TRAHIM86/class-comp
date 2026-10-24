@@ -4,7 +4,7 @@
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import Requests from '../../requests';
 import { Loading } from '../loading/loading';
-import { ErrorBoundary } from '../error/errorBoundary';
+//import { ErrorBoundary } from '../error/errorBoundary';
 import { Btn } from '../../ui/btn';
 import { ErrorResponse } from '../error/errorResponse';
 import { useQuery } from '@tanstack/react-query';
@@ -52,7 +52,7 @@ export const HeroData = () => {
       ) : !heroData ? (
         <ErrorResponse />
       ) : (
-        <ErrorBoundary>
+        <div>
           <div className="flex flex-col px-5 w-full gap-1">
             <div className="text-xl">Name : {heroData?.name}</div>
             <div className="text-xl">Gender : {heroData?.gender}</div>
@@ -67,7 +67,7 @@ export const HeroData = () => {
             />
             <Btn btnText="Update" onClickFunc={updateHeroData} />
           </div>
-        </ErrorBoundary>
+        </div>
       )}
     </div>
   );
