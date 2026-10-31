@@ -67,7 +67,7 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
       ) : people?.peopleArr.length === 0 ? (
         <ErrorResponse />
       ) : (
-        <div>
+        <div className="w-full">
           <Result
             heroes={people}
             error={error}

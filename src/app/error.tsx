@@ -3,6 +3,8 @@
 
 import { container1280 } from '../styles/styles';
 
+// компонет размещен в корне app. Автоматически ловит
+// рендерные ошибки и работает как ErrorBoundary
 export default function ErrorBoundary() {
   return (
     <div className={container1280}>

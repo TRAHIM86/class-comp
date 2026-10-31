@@ -1,3 +1,5 @@
+// дочерний клиент
+
 import Requests from '../../requests';
 import { errorBlock } from '../../styles/styles';
 import type { ErrorRequest } from '../../types';

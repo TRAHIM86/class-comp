@@ -1,0 +1,34 @@
+{
+  "Navigation": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "theme-light": "LIGHT",
+    "theme-dark": "DARK"
+  },
+
+  "Search": {
+    "button": "search"
+  },
+
+  "Result": {
+    "hero": "HERO",
+    "updateData": "UPDATE"
+  },
+
+  "HeroData": {
+    "hide": "HIDE",
+    "updateHero": "UPDATE"
+  },
+
+  "ErrorBlock": {
+    "renderError": "RENDER ERROR",
+    "error404": "404 ERROR (!RESPONSE.OK)",
+    "errorNetwork": "NETWORK ERROR (CATCH)"
+  },
+
+  "AboutPage": {
+    "infoAbout": "INFORMATION ABOUT",
+    "autor": "Pavel Trahimchyk",
+    "link": "Link to task"
+  }
+}

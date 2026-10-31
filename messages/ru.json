@@ -1,0 +1,34 @@
+{
+  "Navigation": {
+    "home": "ГЛАВНАЯ",
+    "about": "О НАС",
+    "theme-light": "СВЕТЛАЯ",
+    "theme-dark": "ТЁМНАЯ"
+  },
+
+  "Search": {
+    "button": "поиск"
+  },
+
+  "Result": {
+    "hero": "ГЕРОЙ",
+    "updateData": "ОБНОВИТЬ"
+  },
+
+  "HeroData": {
+    "hide": "СКРЫТЬ",
+    "updateHero": "ОБНОВИТЬ"
+  },
+
+  "ErrorBlock": {
+    "renderError": "ОШИБКА РЕНДЕРА",
+    "error404": "ОШИБКА 404 (!RESPONSE.OK)",
+    "errorNetwork": "СЕТЕВАЯ ОШИБКА (CATCH)"
+  },
+
+  "AboutPage": {
+    "infoAbout": "ИНФОРМАЦИЯ О НАС",
+    "autor": "Павел Трахимчик",
+    "link": "Ссылка на задание"
+  }
+}
