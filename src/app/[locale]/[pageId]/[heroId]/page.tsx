@@ -1,6 +1,6 @@
-import { HeroData } from '../../../components/heroData/heroData';
-import Requests from '../../../requests';
-import { getQueryClient } from '../../get-query-client';
+import { HeroData } from '../../../../components/heroData/heroData';
+import Requests from '../../../../requests';
+import { getQueryClient } from '../../../get-query-client';
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 
 // длобавил async т.к. префетч -асинхронный

@@ -10,3 +10,6 @@ export const routingIntl = defineRouting({
   // дефолтный язык
   defaultLocale: 'en',
 });
+
+// тип локали - только значение из кортежа (en или ru)
+export type Locale = (typeof routingIntl.locales)[number];
