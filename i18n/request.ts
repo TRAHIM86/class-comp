@@ -1,9 +1,9 @@
 // getRequestConfig - функция, которая загружает
 // язык и словарь в next-intl
-import { getRequestConfig } from 'next-intl/server';
-
 // вызывается авто при КАЖДОМ запросе. Return объект
 // {locale - язык СЕЙЧАС и messages - словарь}
+import { getRequestConfig } from 'next-intl/server';
+
 export default getRequestConfig(async () => {
   const locale = 'en';
 

@@ -1,5 +1,9 @@
 import { basename } from 'path';
 
+// плагин next-intl. Для автоматической подгрузки
+// переводов для серверных компонентов
+import createNextIntlPlugin from 'next-intl/plugin';
+
 // провереряем NODE_ENV (прод или дев)
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -16,4 +20,8 @@ const nextConfig = {
   assetPrefix: isProd ? repoName : '',
 };
 
-export default nextConfig;
+// createNextIntlPlugin - функия обертка. Получает конфиг
+// и возвращает новый конфиг, в котором есть поддержка next-intl
+const withNextIntl = createNextIntlPlugin();
+
+export default withNextIntl(nextConfig);
