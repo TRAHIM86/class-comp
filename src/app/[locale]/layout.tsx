@@ -10,6 +10,7 @@ import { notFound } from 'next/navigation';
 
 // наша настройка роутинга (импорт языков)
 import { Locale, routingIntl } from '@/i18n/routing';
+import { Navigation } from '@/src/components/navigation/navigation';
 
 // компонент локали для языка
 export default async function LocaleLayout({
@@ -33,7 +34,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Navigation />
           {children}
         </NextIntlClientProvider>
       </body>

@@ -1,6 +1,6 @@
-import { usePathname } from 'next/navigation';
+//import { usePathname } from 'next/navigation';
 import type { LinkType } from '../../types';
-import Link from 'next/link';
+import { Link, usePathname } from '@/i18n/navigation';
 
 // т.к. перешли с роута на next, то убрал в навигации navLink,
 // теперь просто link. Для стиля подсветкт активного линка

@@ -5,7 +5,7 @@ import '../styles/index.css';
 import '../styles/fonts.css';
 
 import { Providers } from './providers';
-import { Navigation } from '../components/navigation/navigation';
+//import { Navigation } from '../components/navigation/navigation';
 
 // зарезервированная переменная metadata. Next автоматически формирует
 // <head> с тегами внутри и применяет на каждой странице
@@ -17,15 +17,8 @@ export const metadata: Metadata = {
 // корневой файл в nextJS
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <Providers>
-          <div className={app}>
-            <Navigation />
-            {children}
-          </div>
-        </Providers>
-      </body>
-    </html>
+    <Providers>
+      <div className={app}>{children}</div>
+    </Providers>
   );
 }

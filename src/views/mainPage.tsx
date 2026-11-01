@@ -48,9 +48,9 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
   }, []);*/
 
   useEffect(() => {
-    console.log('searchFromUrl:', searchFromUrl);
-    console.log('searchValue:', searchValue);
-    console.log('inputValue:', useStore.getState().inputValue);
+    //console.log('searchFromUrl:', searchFromUrl);
+    //console.log('searchValue:', searchValue);
+    //console.log('inputValue:', useStore.getState().inputValue);
     if (searchFromUrl && searchFromUrl !== searchValue) {
       console.log('обновляем');
       handleSearch(searchFromUrl);
