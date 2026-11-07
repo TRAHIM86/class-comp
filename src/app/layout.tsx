@@ -1,6 +1,5 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { app } from '../styles/styles';
 import '../styles/index.css';
 import '../styles/fonts.css';
 
@@ -16,9 +15,5 @@ export const metadata: Metadata = {
 
 // корневой файл в nextJS
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <Providers>
-      <div className={app}>{children}</div>
-    </Providers>
-  );
+  return <Providers>{children}</Providers>;
 }

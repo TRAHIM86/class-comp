@@ -7,11 +7,27 @@ import { ThemeContext } from '../../store/ThemeContext';
 import { NavItem } from './navItem';
 
 // библиотечный хук для переводов с использ локали
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+
+// импорт хуков. useRouter - для перехода (router.replace)
+// usePathname - возрат тек пути БЕЗ языка (локали)
+import { useRouter, usePathname } from '@/i18n/navigation';
+
+// возможные языки
+const LANGS = { en: 'EN', ru: 'RU' };
 
 export const Navigation = () => {
   // получить группу из словаря
   const t = useTranslations('Navigation');
+
+  // получить текущую локаль
+  const locale = useLocale();
+
+  // роут для перехода
+  const router = useRouter();
+
+  // текущий путь БЕЗ локали
+  const patname = usePathname();
 
   const { theme, toggleTheme } = useContext(ThemeContext);
 
@@ -24,6 +40,13 @@ export const Navigation = () => {
       <Btn
         btnText={theme === 'dark' ? t('theme-light') : t('theme-dark')}
         onClickFunc={() => toggleTheme()}
+      />
+
+      <Btn
+        btnText={locale === 'en' ? LANGS.ru : LANGS.en}
+        onClickFunc={() => {
+          router.replace(patname, { locale: locale === 'en' ? 'ru' : 'en' });
+        }}
       />
     </nav>
   );
