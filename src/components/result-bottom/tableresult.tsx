@@ -1,7 +1,12 @@
 'use client';
 
 import { ReactNode, useState } from 'react';
-import { result_table, result_block, title_item } from '../../styles/styles';
+import {
+  result_table,
+  result_block,
+  title_item,
+  loadHeroesBlock,
+} from '../../styles/styles';
 import type { PeopleResponse } from '../../types';
 //import { Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useRouter, useParams } from 'next/navigation';
@@ -112,7 +117,7 @@ export const TableResult = ({
         {currentHeroId ? children : null}
       </div>
       {!!selectedHeroes.length && (
-        <div className="flex flex-col items-center sticky bottom-0 bg-black w-1/2">
+        <div className={loadHeroesBlock}>
           {t2('selectedHeroes')}: {selectedHeroes.length}
           <div className="w-4 flex flex-col gap-1 items-center w-full">
             <Btn btnText={t2('clear')} onClickFunc={clearSelected} />

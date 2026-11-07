@@ -44,3 +44,8 @@
 [data-theme='light'] .modalBox {
   background: white !important;
 }
+
+[data-theme='light'] .loadHeroesBlock {
+  background: white !important;
+  color: black !important;
+}

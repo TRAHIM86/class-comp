@@ -92,3 +92,6 @@ export const sectionForm = 'flex w-full justify-between pt-2';
 
 export const loadPhoto =
   'p-1 bg-yellow-300 !text-black cursor-pointer rounded-sm';
+
+export const loadHeroesBlock =
+  'loadHeroesBlock flex flex-col items-center sticky bottom-0 bg-black w-1/2';
