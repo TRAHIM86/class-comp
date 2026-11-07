@@ -7,7 +7,7 @@
   },
 
   "Search": {
-    "button": "поиск"
+    "button": "ПОИСК"
   },
 
   "Result": {
@@ -15,15 +15,21 @@
     "updateData": "ОБНОВИТЬ"
   },
 
+  "DownloadHeroes": {
+    "selectedHeroes": "Выбранные герои",
+    "clear": "ОЧИСТИТЬ",
+    "load": "ЗАГРУЗИТЬ"
+  },
+
   "HeroData": {
-    "hide": "СКРЫТЬ",
+    "hideHero": "СКРЫТЬ",
     "updateHero": "ОБНОВИТЬ"
   },
 
   "ErrorBlock": {
     "renderError": "ОШИБКА РЕНДЕРА",
-    "error404": "ОШИБКА 404 (!RESPONSE.OK)",
-    "errorNetwork": "СЕТЕВАЯ ОШИБКА (CATCH)"
+    "error404": "НЕТ ОТВЕТА СЕРВЕРА",
+    "errorNetwork": "СЕТЕВАЯ ОШИБКА"
   },
 
   "AboutPage": {

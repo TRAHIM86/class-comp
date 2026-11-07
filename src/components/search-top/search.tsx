@@ -5,32 +5,8 @@ import type { SearchProps } from '../../types';
 import { useStore } from '../../store/store';
 import { useRouter } from 'next/navigation';
 
-/*
-export class Search extends React.Component<SearchProps> {
-  render() {
-    const { value, onChangeFunc, onClickFunc, disabled, btnText } = this.props;
-
-    return (
-      <section className={search_sec} data-testid="search-section">
-        <form
-          className={search_form}
-          onSubmit={(e) => e.preventDefault()}
-          data-testid="form"
-        >
-          <InputSearch value={value} onChangeFunc={onChangeFunc} />
-          <Btn
-            btnText={btnText}
-            disabled={disabled}
-            onClickFunc={() => onClickFunc(value)}
-          >
-            SEARCH
-          </Btn>
-        </form>
-      </section>
-    );
-  }
-}
-*/
+// библиотечный хук для переводов с использ локали
+import { useTranslations } from 'next-intl';
 
 export const Search = ({ onClickFunc, disabled }: SearchProps) => {
   //const currentPage = useStore((state) => state.currentPage);
@@ -38,6 +14,9 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
   const setInputValue = useStore((state) => state.setInputValue);
 
   const navigate = useRouter();
+
+  // получить группу из словаря
+  const t = useTranslations('Search');
 
   function changeInputValue(event: React.ChangeEvent<HTMLInputElement>) {
     const value = event.target.value;
@@ -58,7 +37,7 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
 
         <div className="w-1/2">
           <Btn
-            btnText={'SEARCH'}
+            btnText={t('button')}
             disabled={disabled}
             onClickFunc={() => {
               onClickFunc(inputValue);

@@ -10,14 +10,14 @@ export const About = () => {
   return (
     <div data-testid="container" className={container1280}>
       <div className="border-1 border-yellow-300">
-        <p>INFORMATION ABOUT</p>
+        <p>{t('infoAbout')}</p>
         <div>{t('autor')}</div>
         <a
           href="https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/functional-routing.md"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Link to task
+          {t('link')}
         </a>
       </div>
     </div>

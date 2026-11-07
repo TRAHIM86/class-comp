@@ -15,8 +15,14 @@
     "updateData": "UPDATE"
   },
 
+  "DownloadHeroes": {
+    "selectedHeroes": "Selected heroes",
+    "clear": "CLEAR",
+    "load": "LOAD"
+  },
+
   "HeroData": {
-    "hide": "HIDE",
+    "hideHero": "HIDE",
     "updateHero": "UPDATE"
   },
 

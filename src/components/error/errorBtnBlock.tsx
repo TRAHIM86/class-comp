@@ -5,6 +5,9 @@ import { errorBlock } from '../../styles/styles';
 import type { ErrorRequest } from '../../types';
 import { ErrorBtn } from './errorBtn';
 
+// библиотечный хук для переводов с использ локали
+import { useTranslations } from 'next-intl';
+
 export const ErrorBlock = ({
   isLoading,
   setRenderError,
@@ -14,6 +17,9 @@ export const ErrorBlock = ({
   setRenderError: (value: number[]) => void;
   setErrorRequest: (value: ErrorRequest) => void;
 }) => {
+  // получить группу из словаря
+  const t = useTranslations('ErrorBlock');
+
   // блок с имитацией ошибок
   async function imitateErrorRender() {
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -44,17 +50,17 @@ export const ErrorBlock = ({
   return (
     <div data-testid="error-block" className={errorBlock}>
       <ErrorBtn
-        btnText="render error"
+        btnText={t('renderError')}
         disabled={isLoading}
         onClickErrorFunc={imitateErrorRender}
       />
       <ErrorBtn
-        btnText="404 error (!response.ok)"
+        btnText={t('error404')}
         disabled={isLoading}
         onClickErrorFunc={fetchError4xx}
       />
       <ErrorBtn
-        btnText="network error (catch)"
+        btnText={t('errorNetwork')}
         disabled={isLoading}
         onClickErrorFunc={fetchErrorNetwork}
       />

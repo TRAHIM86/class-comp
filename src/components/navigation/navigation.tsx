@@ -19,10 +19,10 @@ export const Navigation = () => {
     <nav className="flex items-center gap-5 p-2">
       <NavItem href="/">{t('home')}</NavItem>
 
-      <NavItem href="/about">ABOUT</NavItem>
+      <NavItem href="/about">{t('about')}</NavItem>
 
       <Btn
-        btnText={theme === 'dark' ? 'ligth' : 'dark'}
+        btnText={theme === 'dark' ? t('theme-light') : t('theme-dark')}
         onClickFunc={() => toggleTheme()}
       />
     </nav>

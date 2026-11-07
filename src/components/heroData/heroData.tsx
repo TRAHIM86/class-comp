@@ -9,6 +9,9 @@ import { Btn } from '../../ui/btn';
 import { ErrorResponse } from '../error/errorResponse';
 import { useQuery } from '@tanstack/react-query';
 
+// библиотечный хук для переводов с использ локали
+import { useTranslations } from 'next-intl';
+
 export const HeroData = () => {
   // в параметрах вернется объек с полем "heroId"
   const params = useParams<{ pageId: string; heroId: string }>();
@@ -19,6 +22,8 @@ export const HeroData = () => {
 
   const searchParams = useSearchParams();
   const searchStr = searchParams.get('search') || '';
+
+  const t = useTranslations('HeroData');
 
   const {
     data: heroData,
@@ -59,13 +64,13 @@ export const HeroData = () => {
             <div className="text-xl">Birth year : {heroData?.birth_year}</div>
             <div className="text-xl">Height : {heroData?.height}</div>
             <Btn
-              btnText="HIDE"
+              btnText={t('hideHero')}
               disabled={isLoading}
               onClickFunc={() =>
                 navigate.push(`/${currentPage}?search=${searchStr}`)
               }
             />
-            <Btn btnText="Update" onClickFunc={updateHeroData} />
+            <Btn btnText={t('updateHero')} onClickFunc={updateHeroData} />
           </div>
         </div>
       )}

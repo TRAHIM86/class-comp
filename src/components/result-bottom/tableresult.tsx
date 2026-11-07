@@ -9,6 +9,9 @@ import { useStore } from '../../store/store';
 import { Btn } from '../../ui/btn';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+// библиотечный хук для переводов с использ локали
+import { useTranslations } from 'next-intl';
+
 export const TableResult = ({
   heroes,
   children,
@@ -22,6 +25,12 @@ export const TableResult = ({
   const downloadSelected = useStore((state) => state.downloadSelected);
 
   const queryClient = useQueryClient();
+
+  // библиотечный хук для переводов с использ локали
+  const t1 = useTranslations('Result');
+
+  // библиотечный хук для переводов с использ локали
+  const t2 = useTranslations('DownloadHeroes');
 
   // только имитация мутации, т.к. https://swapi.py4e.com/api не
   // дает делать изменения, только чтение. Поэтому просто имитация
@@ -73,8 +82,8 @@ export const TableResult = ({
   return (
     <div className={result_table}>
       <div className={result_block}>
-        <div className={`${title_item} w-1/2`}>HERO</div>
-        <Btn onClickFunc={updateHeroes} btnText="Update"></Btn>
+        <div className={`${title_item} w-1/2`}>{t1('hero')}</div>
+        <Btn onClickFunc={updateHeroes} btnText={t1('updateData')}></Btn>
       </div>
       <div className="flex flex-row w-full">
         <div className="flex flex-col w-1/2 border-1 border-gray-300 p-1">
@@ -104,11 +113,11 @@ export const TableResult = ({
       </div>
       {!!selectedHeroes.length && (
         <div className="flex flex-col items-center sticky bottom-0 bg-black w-1/2">
-          Selected heroes: {selectedHeroes.length}
+          {t2('selectedHeroes')}: {selectedHeroes.length}
           <div className="w-4 flex flex-col gap-1 items-center w-full">
-            <Btn btnText="Clear" onClickFunc={clearSelected} />
+            <Btn btnText={t2('clear')} onClickFunc={clearSelected} />
 
-            <Btn btnText="Load" onClickFunc={() => downloadSelected()} />
+            <Btn btnText={t2('load')} onClickFunc={() => downloadSelected()} />
           </div>
         </div>
       )}
