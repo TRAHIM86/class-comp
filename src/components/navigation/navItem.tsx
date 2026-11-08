@@ -1,3 +1,5 @@
+'use client';
+
 //import { usePathname } from 'next/navigation';
 import { navLinkBtn } from '@/src/styles/styles';
 import type { LinkType } from '../../types';

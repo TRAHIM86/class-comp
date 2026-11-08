@@ -2,7 +2,12 @@ import { activePage, paginationBlock, unActivePage } from '../../styles/styles';
 import type { PaginationProps } from '../../types';
 import { useStore } from '../../store/store';
 //import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useRouter, useParams, useSearchParams } from 'next/navigation';
+import {
+  useRouter,
+  useParams,
+  useSearchParams,
+  notFound,
+} from 'next/navigation';
 
 import { useEffect } from 'react';
 
@@ -30,9 +35,11 @@ export const Pagination = ({ countPages }: PaginationProps) => {
       params.pageId &&
       (isNaN(Number(params.pageId)) || Number(params.pageId) > countPages)
     ) {
-      navigate.push(`/1?search=${searchStr}`);
-      setCurrentPage(1);
-      return;
+      // убрал согласно задания таска next
+      //navigate.push(`/1?search=${searchStr}`);
+      notFound();
+      //setCurrentPage(1);
+      //return;
     }
 
     setCurrentPage(Number(params.pageId || 1));

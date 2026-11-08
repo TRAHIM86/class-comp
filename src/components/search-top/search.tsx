@@ -41,7 +41,7 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
             disabled={disabled}
             onClickFunc={() => {
               onClickFunc(inputValue);
-              navigate.push(`/1?search=${inputValue}`);
+              navigate.push(`/1${inputValue}`);
             }}
           />
         </div>

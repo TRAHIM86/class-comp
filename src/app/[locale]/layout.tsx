@@ -38,7 +38,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <div className={app}>
             <Navigation />
-            {children}
+            <div className="flex-1 flex justify-center items-center">
+              {children}
+            </div>
           </div>
         </NextIntlClientProvider>
       </body>

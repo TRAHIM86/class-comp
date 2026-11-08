@@ -37,5 +37,9 @@
     "infoAbout": "INFORMATION ABOUT",
     "autor": "Pavel Trahimchyk",
     "link": "Link to task"
+  },
+
+  "notFoundPage404": {
+    "home": "Back to home"
   }
 }

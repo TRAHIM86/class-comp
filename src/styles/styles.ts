@@ -1,8 +1,8 @@
 export const app =
-  'app bg-black flex flex-col justify-center items-center text-yellow-300';
+  'app  min-h-screen bg-black flex flex-col justify-center items-center text-yellow-300 relative';
 
 export const container1280 =
-  'container w-[clamp(650px,80%,1024px)] min-h-screen flex flex-col justify-between items-center';
+  'container w-[clamp(650px,80%,1024px)] flex flex-col justify-between items-center';
 
 export const container1280_ligth = 'bg-green-200';
 
@@ -49,6 +49,8 @@ export const dotLoadActive =
 export const errorBlock = 'flex flex-row p-2 pb-4 gap-2';
 
 export const errorMessage = 'flex items-center justify-center';
+
+export const notFoundPage404 = 'flex flex-col items-center justify-center';
 
 export const paginationBlock =
   'p-1 flex flex-row items-center justify-center gap-4';
