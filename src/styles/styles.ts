@@ -19,6 +19,9 @@ export const btn =
 
 export const btn_disabled = 'opacity-50 cursor-not-allowed';
 
+export const navLinkBtn =
+  'inline-flex justify-center items-center min-w-[100px]';
+
 export const search_sec = 'p-1 pt-4 w-full';
 
 export const search_form =

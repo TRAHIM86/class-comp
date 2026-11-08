@@ -1,4 +1,5 @@
 //import { usePathname } from 'next/navigation';
+import { navLinkBtn } from '@/src/styles/styles';
 import type { LinkType } from '../../types';
 import { Link, usePathname } from '@/i18n/navigation';
 
@@ -13,7 +14,14 @@ export function NavItem({ href, children }: LinkType) {
     href === '/' ? pathName === '/' : pathName?.startsWith(href);
 
   return (
-    <Link href={href} className={activeLink ? 'font-bold' : ''}>
+    /*<Link href={href} className={activeLink ? 'font-bold' : ''}>
+      {children}
+    </Link>*/
+
+    <Link
+      href={href}
+      className={`${navLinkBtn} ${activeLink ? 'font-bold' : ''}`}
+    >
       {children}
     </Link>
   );

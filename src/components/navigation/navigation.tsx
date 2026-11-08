@@ -12,6 +12,7 @@ import { useLocale, useTranslations } from 'next-intl';
 // импорт хуков. useRouter - для перехода (router.replace)
 // usePathname - возрат тек пути БЕЗ языка (локали)
 import { useRouter, usePathname } from '@/i18n/navigation';
+import { navLinkBtn } from '@/src/styles/styles';
 
 // возможные языки
 const LANGS = { en: 'EN', ru: 'RU' };
@@ -37,17 +38,21 @@ export const Navigation = () => {
 
       <NavItem href="/about">{t('about')}</NavItem>
 
-      <Btn
-        btnText={theme === 'dark' ? t('theme-light') : t('theme-dark')}
-        onClickFunc={() => toggleTheme()}
-      />
+      <div className={navLinkBtn}>
+        <Btn
+          btnText={theme === 'dark' ? t('theme-light') : t('theme-dark')}
+          onClickFunc={() => toggleTheme()}
+        />
+      </div>
 
-      <Btn
-        btnText={locale === 'en' ? LANGS.ru : LANGS.en}
-        onClickFunc={() => {
-          router.replace(patname, { locale: locale === 'en' ? 'ru' : 'en' });
-        }}
-      />
+      <div className={navLinkBtn}>
+        <Btn
+          btnText={locale === 'en' ? LANGS.ru : LANGS.en}
+          onClickFunc={() => {
+            router.replace(patname, { locale: locale === 'en' ? 'ru' : 'en' });
+          }}
+        />
+      </div>
     </nav>
   );
 };
