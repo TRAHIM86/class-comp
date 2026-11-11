@@ -2,7 +2,7 @@ export const app =
   'app  min-h-screen bg-black flex flex-col justify-center items-center text-yellow-300 relative';
 
 export const container1280 =
-  'container w-[clamp(650px,80%,1024px)] flex flex-col justify-between items-center';
+  'w-[clamp(650px,80%,968px)] flex flex-col justify-between items-center';
 
 export const container1280_ligth = 'bg-green-200';
 
