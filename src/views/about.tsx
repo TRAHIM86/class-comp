@@ -1,5 +1,8 @@
 import { container1280 } from '../styles/styles';
 
+// спец компонент некста для оптимизац картинкок
+import Image from 'next/image';
+
 // библиотечный хук для переводов с использ локали
 import { useTranslations } from 'next-intl';
 
@@ -9,6 +12,7 @@ export const About = () => {
 
   return (
     <div data-testid="container" className={container1280}>
+      <Image src="/joda.png" alt="star_wars" width={100} height={150} />
       <div className="border-1 border-yellow-300">
         <p>{t('infoAbout')}</p>
         <div>{t('autor')}</div>
