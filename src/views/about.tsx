@@ -12,7 +12,13 @@ export const About = () => {
 
   return (
     <div data-testid="container" className={container1280}>
-      <Image src="/joda.png" alt="star_wars" width={100} height={150} />
+      <Image
+        src="/joda.png"
+        alt="star_wars"
+        width={250}
+        height={300}
+        className="w-full md:w-[250px] h-auto"
+      />
       <div className="border-1 border-yellow-300">
         <p>{t('infoAbout')}</p>
         <div>{t('autor')}</div>
