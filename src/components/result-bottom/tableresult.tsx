@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import {
   result_table,
   result_block,
@@ -60,10 +60,11 @@ export const TableResult = ({
     Number(params.heroId)
   );
 
-  if (params.heroId && isNaN(Number(params.heroId))) {
-    navigate.push('/1');
-    return null;
-  }
+  useEffect(() => {
+    if (params.heroId && isNaN(Number(params.heroId))) {
+      navigate.push('/1');
+    }
+  }, [params.heroId, navigate]);
 
   // текущая страница (или 1)
   const currentPage = params.pageId || 1;

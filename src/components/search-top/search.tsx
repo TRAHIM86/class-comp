@@ -11,6 +11,8 @@ import { useTranslations } from 'next-intl';
 export const Search = ({ onClickFunc, disabled }: SearchProps) => {
   //const currentPage = useStore((state) => state.currentPage);
   const inputValue = useStore((state) => state.inputValue);
+  console.log('inputValue', inputValue);
+
   const setInputValue = useStore((state) => state.setInputValue);
 
   const navigate = useRouter();
@@ -41,7 +43,7 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
             disabled={disabled}
             onClickFunc={() => {
               onClickFunc(inputValue);
-              navigate.push(`/1${inputValue}`);
+              navigate.push(`/1?search=${inputValue}`);
             }}
           />
         </div>

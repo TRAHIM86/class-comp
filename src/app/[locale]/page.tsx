@@ -5,7 +5,9 @@
 import { Suspense } from 'react';
 import { MainPage } from '../../views/mainPage';
 
-//
+// setRequestLocale - останавливает чтение заголовков. При их
+// компонент автоматом динамический. Не читаем заголовки, а
+// использем конкретный locale.
 import { setRequestLocale } from 'next-intl/server';
 
 export default async function Page({
@@ -15,6 +17,7 @@ export default async function Page({
 }) {
   const { locale } = await params;
 
+  // не читаем заголовки, а читаем конкретную locale
   setRequestLocale(locale);
 
   return (
