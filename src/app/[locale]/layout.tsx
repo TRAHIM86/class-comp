@@ -3,7 +3,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 
 // функция библ загружает словарь текущего языка (создан нами отдельно)
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 
 // показать 404 если язык не валидный (из нашего спискаы)
 import { notFound } from 'next/navigation';
@@ -16,7 +16,7 @@ import { app } from '@/src/styles/styles';
 // получить список языков. generateStateParams - зарезервированне
 // название - запускается автоматом. может лежать ТОЛЬКО в
 // layout.tsx или в page.tsx. В других некст не запустит!!
-export function generateStateParams() {
+export function generateStaticParams() {
   return routingIntl.locales.map((locale) => ({ locale }));
 }
 
@@ -30,6 +30,8 @@ export default async function LocaleLayout({
 }) {
   //
   const { locale } = await params;
+
+  setRequestLocale(locale);
 
   // проверяем есть ли язык из урла в нашем списке
   // Приведи locales к string[] через Array.from

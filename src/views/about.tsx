@@ -4,11 +4,17 @@ import { container1280 } from '../styles/styles';
 import Image from 'next/image';
 
 // библиотечный хук для переводов с использ локали
-import { useTranslations } from 'next-intl';
+// убрали, т.к. надо клиенсткий по заданию
+//import { useTranslations } from 'next-intl';
 
-export const About = () => {
+// заменил useTranslations на getTranslations,
+// т.к. getTranslations только на сервере (согласно
+// задания сделать About серверным)
+import { getTranslations } from 'next-intl/server';
+
+export const About = async () => {
   // получить группу из словаря
-  const t = useTranslations('AboutPage');
+  const t = await getTranslations('AboutPage');
 
   return (
     <div data-testid="container" className={container1280}>
