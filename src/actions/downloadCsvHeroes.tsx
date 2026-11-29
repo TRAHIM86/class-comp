@@ -7,11 +7,11 @@ import { Hero } from '../types';
 // результат возвращается обратно в браузер
 export async function downloadCsvAction(heroessArr: Hero[]) {
   // первая строка файла csv - имена столбцов
-  const headers = ['Name', 'Gender', 'Birth Year', 'Height'].join(',');
+  const headers = ['Name', 'Gender', 'Birth Year', 'Height'].join(';');
 
   // каждого героя разворачиваем с строку данных
   const rows = heroessArr.map((hero) =>
-    [hero.name, hero.gender, hero.birth_year, hero.height].join(',')
+    [hero.name, hero.gender, hero.birth_year, hero.height].join(';')
   );
 
   // склеить данные через перенос строки
