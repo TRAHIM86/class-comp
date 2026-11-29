@@ -18,8 +18,15 @@ import { useStore } from '../store/store';
 import { usePeople } from '../customHooks/usePeople';
 import { usePeopleSearch } from '../customHooks/usePeopleSearch';
 import { ErrorBlock } from '../components/error/errorBtnBlock';
+import { PeopleResponse } from '../types';
 
-export const MainPage = ({ children }: { children?: ReactNode }) => {
+export const MainPage = ({
+  children,
+  initialData,
+}: {
+  children?: ReactNode;
+  initialData?: PeopleResponse | null;
+}) => {
   const setInputValue = useStore((state) => state.setInputValue);
 
   // данные из кастомного хука для поиска
@@ -31,7 +38,8 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
   // данные из кастомного хука для основного рендера
   const { people, isLoading, error, countPages } = usePeople(
     searchValue,
-    currentPage
+    currentPage,
+    initialData ?? undefined
   );
 
   // специальные состояния для имитации ошибок (рендер + 2 запроса)
@@ -48,9 +56,6 @@ export const MainPage = ({ children }: { children?: ReactNode }) => {
   }, []);*/
 
   useEffect(() => {
-    //console.log('searchFromUrl:', searchFromUrl);
-    //console.log('searchValue:', searchValue);
-    //console.log('inputValue:', useStore.getState().inputValue);
     if (searchFromUrl && searchFromUrl !== searchValue) {
       console.log('обновляем');
       handleSearch(searchFromUrl);

@@ -1,7 +1,24 @@
-// здесь возвращаем null, т.к. основной MainPage для
-// путей /pageId или /pageId/heroId рендерится в layout
-// убрать файл не можем, т.к. next требует app в папках
+// переделать согласно задания 9 "Первоначальная загрузка
+// страницы результатов поиска выполняется СЕРВЕРОМ"
 
-export default function Page() {
-  return null;
+import Requests from '@/src/requests';
+import { MainPage } from '@/src/views/mainPage';
+
+// переделал, т.к. layout не получает searchParams по
+// архитектурным причинам РЕАКТНЕКСТ
+
+// сделал асинк, т.к. инитДата - будет запрос к серверу
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; page?: string }>;
+}) {
+  const params = await searchParams;
+
+  const searcQuery = params.search || '';
+  const searchPage = Number(params.page || '1');
+
+  const serverInitData = await Requests.getAllPeople(searcQuery, searchPage);
+
+  return <MainPage initialData={serverInitData} />;
 }

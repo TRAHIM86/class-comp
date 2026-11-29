@@ -1,9 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import Requests from '../requests';
+import { PeopleResponse } from '../types';
 
 // отделный хук с использованием useQuery. Делает запрос к API
 // параметры (строка поиска и текущая страница)
-export const usePeople = (searchValue: string, currentPage: number) => {
+export const usePeople = (
+  searchValue: string,
+  currentPage: number,
+  initialData: PeopleResponse | null | undefined
+) => {
   const {
     data: people,
     isLoading,
@@ -11,6 +16,7 @@ export const usePeople = (searchValue: string, currentPage: number) => {
   } = useQuery({
     queryKey: ['people', searchValue, currentPage],
     queryFn: () => Requests.getAllPeople(searchValue, currentPage),
+    initialData: initialData ?? undefined,
     staleTime: Number(process.env.NEXT_PUBLIC_CACHE_TTL),
   });
 
