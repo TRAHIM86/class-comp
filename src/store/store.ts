@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Store } from '../types';
 
-export const useStore = create<Store>((set, get) => ({
+export const useStore = create<Store>((set) => ({
   // *********** СОСТОЯНИЯ ***********//
 
   // проверка на window длобавлена чтобы не упал на сервере
@@ -34,6 +34,10 @@ export const useStore = create<Store>((set, get) => ({
   clearSelected: () => set({ selectedHeroes: [] }),
 
   // для скачивания героев
+
+  /*
+  // удалил согласно задания 8. Убрать из стора и 
+  // сделать создание csv файла на сервере
   downloadSelected: () => {
     const heroes = get().selectedHeroes;
 
@@ -55,4 +59,5 @@ export const useStore = create<Store>((set, get) => ({
     link.remove();
     URL.revokeObjectURL(link.href);
   },
+  */
 }));

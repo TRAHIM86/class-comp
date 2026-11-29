@@ -16,6 +16,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 // библиотечный хук для переводов с использ локали
 import { useTranslations } from 'next-intl';
+import { downloadCsvAction } from '@/src/actions/downloadCsvHeroes';
 
 export const TableResult = ({
   heroes,
@@ -27,7 +28,7 @@ export const TableResult = ({
   const selectedHeroes = useStore((state) => state.selectedHeroes);
   const toggleSelectHero = useStore((state) => state.toggleSelectHero);
   const clearSelected = useStore((state) => state.clearSelected);
-  const downloadSelected = useStore((state) => state.downloadSelected);
+  //const downloadSelected = useStore((state) => state.downloadSelected);
 
   const queryClient = useQueryClient();
 
@@ -85,6 +86,36 @@ export const TableResult = ({
     console.log('updated');
   }
 
+  // функция для скачивания csv. Вызывает сервернуую downloadCsvAction,
+  // которая выполняется на сервере и вернет строку-данные для csv
+  async function handleDownloadCsv() {
+    // получить данные скачиваемых героев как строку
+    const csvData = await downloadCsvAction(selectedHeroes);
+
+    // Превращаем строку в объект Blob (аналог файла в памяти браузера)
+    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+
+    // создать невидимую сссыль для скачивания
+    const link = document.createElement('a');
+
+    // временный URL, который указывает на наш Blob-объект
+    //  в памяти браузера. Cсылка существует только пока открыта текущая вкладка.
+    link.href = URL.createObjectURL(blob);
+
+    // атрибут download - при клике не открвает, а скачивает файл
+    // + создать имя скачиваемого файла
+    link.download = `${selectedHeroes.length}_items.csv`;
+
+    // программно кликаем сами
+    link.click();
+
+    // удалить ссылки со страницы
+    link.remove();
+
+    // чистим мусор в памяти
+    URL.revokeObjectURL(link.href);
+  }
+
   return (
     <div className={result_table}>
       <div className={result_block}>
@@ -123,7 +154,7 @@ export const TableResult = ({
           <div className="w-4 flex flex-col gap-1 items-center w-full">
             <Btn btnText={t2('clear')} onClickFunc={clearSelected} />
 
-            <Btn btnText={t2('load')} onClickFunc={() => downloadSelected()} />
+            <Btn btnText={t2('load')} onClickFunc={() => handleDownloadCsv()} />
           </div>
         </div>
       )}

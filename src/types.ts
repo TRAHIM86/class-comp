@@ -63,7 +63,7 @@ export type Store = {
   setCurrentPage: (page: number) => void;
   toggleSelectHero: (hero: Hero) => void;
   clearSelected: () => void;
-  downloadSelected: () => void;
+  //downloadSelected: () => void;
 };
 
 // тип ThemeContext
