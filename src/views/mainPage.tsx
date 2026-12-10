@@ -36,11 +36,21 @@ export const MainPage = ({
   const searchFromUrl = searchParams?.get('search') || '';
 
   // данные из кастомного хука для основного рендера
-  const { people, isLoading, error, countPages } = usePeople(
+  const {
+    people: clientPeople,
+    isLoading,
+    error,
+    countPages,
+  } = usePeople(
     searchValue,
-    currentPage,
-    initialData ?? undefined
+    currentPage
+    //initialData ?? undefined
   );
+
+  // исправил для первого рендера. Т.к. initialData внутри usePeople
+  // ломала запросы (рендерила предыдущие). Теперь при первом рендере
+  // есть initialData, при поиске - используется usePeople и его clientPeople
+  const people = clientPeople ?? initialData;
 
   // специальные состояния для имитации ошибок (рендер + 2 запроса)
   const [renderError, setRenderError] = useState([1]);

@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 
 // переделал, т.к. layout не получает searchParams по
 // архитектурным причинам РЕАКТНЕКСТ
+
 export default function PageIdLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
