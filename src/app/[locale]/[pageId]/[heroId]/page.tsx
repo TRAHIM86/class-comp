@@ -10,7 +10,7 @@ export default async function Page({
   params: Promise<{ pageId: string; heroId: string }>;
 }) {
   // params передаются самим next автоматически, асинхронно
-  const { heroId } = await params;
+  const { heroId, pageId } = await params;
 
   // временный queryClient на сервере. Нужен на
   // время HTTP-запроса
@@ -20,21 +20,23 @@ export default async function Page({
   // queryKey — такой же!!! как в HeroData: ['heroData', heroId]
   // queryFn — такая же!!! функция, как в HeroData
 
-  await queryClient.prefetchQuery({
+  /*await queryClient.prefetchQuery({
     queryKey: ['heroData', heroId],
     queryFn: () => {
       if (!heroId) return null;
       return Requests.getHeroData(heroId);
     },
     staleTime: Number(process.env.NEXT_PUBLIC_CACHE_TTL),
-  });
+  });*/
+
+  const heroData = await Requests.getHeroData(heroId);
 
   // HydrationBoundary - перекидывает данные query из сервера
   // в клиентский кэш с такмими же ключами
   // dehydrate - функция преобразует queryClient в нужный формат
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <HeroData />
+      <HeroData heroData={heroData} currentPage={pageId || '1'} />
     </HydrationBoundary>
   );
 }

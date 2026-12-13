@@ -10,7 +10,7 @@ export interface SearchProps {
 }
 
 export interface BtnProps extends ChildProps {
-  onClickFunc: () => void;
+  onClickFunc?: () => void;
   disabled?: boolean;
   btnText?: string;
 }

@@ -6,7 +6,7 @@ export const Btn = ({ onClickFunc, disabled, btnText }: BtnProps) => {
     <button
       data-testid="test-btn"
       className={`${btn} ${disabled ? btn_disabled : ''}`}
-      onClick={onClickFunc}
+      {...(onClickFunc && { onClick: onClickFunc })}
       disabled={disabled}
     >
       {btnText}

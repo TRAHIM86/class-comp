@@ -55,7 +55,7 @@ export const HeroItem = ({
       className={result_block}
       data-testid="hero=item"
       onClick={() => {
-        router.push(`/${currentPage}/${heroId}`);
+        router.push(`/${currentPage}?heroId=${heroId}`);
         imitateMutation.mutate(heroId);
       }}
     >

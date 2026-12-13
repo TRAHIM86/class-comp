@@ -2,8 +2,9 @@
 // Suspense - покажет что-то (или пусто) пока идет загрузка,
 // т.к. next не может генерировать компонент, который
 // зависит от УРЛ. Сборка упадет с ошибкой!
-import { Suspense } from 'react';
-import { MainPage } from '../../views/mainPage';
+//import { Suspense } from 'react';
+//import { MainPage } from '../../views/mainPage';
+import PageId from './[pageId]/page';
 
 // setRequestLocale - останавливает чтение заголовков. При их
 // компонент автоматом динамический. Не читаем заголовки, а
@@ -12,8 +13,10 @@ import { setRequestLocale } from 'next-intl/server';
 
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ search?: string; heroId?: string; page?: string }>;
 }) {
   const { locale } = await params;
 
@@ -21,8 +24,9 @@ export default async function Page({
   setRequestLocale(locale);
 
   return (
-    <Suspense>
-      <MainPage />
-    </Suspense>
+    <PageId
+      params={Promise.resolve({ pageId: '1' })}
+      searchParams={searchParams}
+    />
   );
 }

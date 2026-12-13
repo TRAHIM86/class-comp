@@ -1,6 +1,6 @@
 // переделать согласно задания 9 "Первоначальная загрузка
 // страницы результатов поиска выполняется СЕРВЕРОМ"
-
+import { HeroData } from '@/src/components/heroData/heroData';
 import { Loading } from '@/src/components/loading/loading';
 import { HeroListServer } from '@/src/components/result-bottom/HeroListServer';
 import Requests from '@/src/requests';
@@ -17,10 +17,12 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ pageId: string }>;
-  searchParams: Promise<{ search?: string; page?: string }>;
+  searchParams: Promise<{ search?: string; heroId?: string; page?: string }>;
 }) {
   const { pageId } = await params;
-  const { search = '' } = await searchParams;
+  const { search = '', heroId = null } = await searchParams;
+  console.log('search :', search);
+
   const searchPage = Number(pageId || '1');
   //const searcQuery = search;
   //console.log(search, searchPage);
@@ -32,6 +34,8 @@ export default async function Page({
     ? Math.ceil(serverInitData.countAll / 10)
     : 0;
 
+  const heroServerData = heroId ? await Requests.getHeroData(heroId) : null;
+
   if (!serverInitData) {
     return <MainPage countPages={countPages} />;
   }
@@ -40,6 +44,13 @@ export default async function Page({
     <MainPage countPages={countPages}>
       <Suspense key={search} fallback={<Loading quantity={8} />}>
         <HeroListServer search={search} page={searchPage} />
+        {heroId ? (
+          <HeroData
+            heroData={heroServerData}
+            currentPage={pageId}
+            searchStr={search}
+          />
+        ) : null}
       </Suspense>
     </MainPage>
   );

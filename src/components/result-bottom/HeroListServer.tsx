@@ -13,7 +13,7 @@ export async function HeroListServer({
   page: number;
 }) {
   const data = await Requests.getAllPeople(search, page);
-  console.log('data :', data);
+  //console.log('data :', data);
 
   return data ? <HeroList heroes={data} /> : null;
 }
