@@ -6,36 +6,36 @@ import { container1280, errorBlock } from '../styles/styles';
 import { Result } from '../components/result-bottom/results';
 import { Search } from '../components/search-top/search';
 
-import { Loading } from '../components/loading/loading';
+//import { Loading } from '../components/loading/loading';
 //import { ErrorBoundary } from '../components/error/errorBoundary';
 
 import { Pagination } from '../components/pagination/pagination';
 //import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useSearchParams } from 'next/navigation';
-import { ErrorResponse } from '../components/error/errorResponse';
+//import { ErrorResponse } from '../components/error/errorResponse';
 
 import { useStore } from '../store/store';
-import { usePeople } from '../customHooks/usePeople';
+//import { usePeople } from '../customHooks/usePeople';
 import { usePeopleSearch } from '../customHooks/usePeopleSearch';
 import { ErrorBlock } from '../components/error/errorBtnBlock';
-import { PeopleResponse } from '../types';
+//import { PeopleResponse } from '../types';
 
 export const MainPage = ({
   children,
-  initialData,
+  countPages,
 }: {
   children?: ReactNode;
-  initialData?: PeopleResponse | null;
+  countPages?: number;
 }) => {
   const setInputValue = useStore((state) => state.setInputValue);
 
   // данные из кастомного хука для поиска
-  const { searchValue, currentPage, handleSearch } = usePeopleSearch();
+  const { searchValue, handleSearch } = usePeopleSearch();
 
   const searchParams = useSearchParams();
   const searchFromUrl = searchParams?.get('search') || '';
 
-  // данные из кастомного хука для основного рендера
+  /*// данные из кастомного хука для основного рендера
   const {
     people: clientPeople,
     isLoading,
@@ -50,7 +50,8 @@ export const MainPage = ({
   // исправил для первого рендера. Т.к. initialData внутри usePeople
   // ломала запросы (рендерила предыдущие). Теперь при первом рендере
   // есть initialData, при поиске - используется usePeople и его clientPeople
-  const people = clientPeople ?? initialData;
+  console.log('initialData: ', initialData);
+  const people = clientPeople ?? initialData;*/
 
   // специальные состояния для имитации ошибок (рендер + 2 запроса)
   const [renderError, setRenderError] = useState([1]);
@@ -75,30 +76,24 @@ export const MainPage = ({
 
   return (
     <div data-testid="container" className={container1280}>
-      <Search onClickFunc={handleSearch} disabled={isLoading} />
+      <Search onClickFunc={handleSearch} disabled={false} />
 
-      {isLoading || !people ? (
-        <Loading quantity={8} data-testid="loading" />
-      ) : people?.peopleArr.length === 0 ? (
-        <ErrorResponse />
-      ) : (
-        <div className="w-full">
-          <Result
-            heroes={people}
-            error={error}
-            renderError={renderError}
-            errorRequest={errorRequest}
-            data-testid="result"
-          >
-            {children}
-          </Result>
-          <Pagination countPages={countPages} />
-        </div>
-      )}
+      <div className="w-full">
+        <Result
+          //heroes={heroes}
+          error={null}
+          renderError={renderError}
+          errorRequest={errorRequest}
+          data-testid="result"
+        >
+          {children}
+        </Result>
+        <Pagination countPages={countPages ?? 0} />
+      </div>
 
       <div data-testid="error-block" className={errorBlock}>
         <ErrorBlock
-          isLoading={isLoading}
+          isLoading={false}
           setRenderError={setRenderError}
           setErrorRequest={setErrorRequest}
         />

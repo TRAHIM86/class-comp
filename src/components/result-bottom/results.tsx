@@ -1,17 +1,17 @@
 import { errorMessage, result_sec } from '../../styles/styles';
 import { TableResult } from './tableresult';
-import type { ErrorRequest, PeopleResponse } from '../../types';
+import type { ErrorRequest } from '../../types';
 import { ReactNode } from 'react';
 
 export const Result = ({
   children,
-  heroes,
+  //heroes,
   error,
   renderError,
   errorRequest,
 }: {
   children: ReactNode;
-  heroes: PeopleResponse;
+  //heroes: PeopleResponse;
   error?: Error | null;
   renderError: number[];
   errorRequest: ErrorRequest | null;
@@ -28,7 +28,7 @@ export const Result = ({
           again.
         </div>
       ) : (
-        <TableResult heroes={heroes}>{children}</TableResult>
+        <TableResult>{children}</TableResult>
       )}
     </section>
   );

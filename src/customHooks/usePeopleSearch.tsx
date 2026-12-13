@@ -12,7 +12,7 @@ export const usePeopleSearch = () => {
 
   // store для текущая страница
   const currentPage = useStore((state) => state.currentPage);
-  const setCurrentPage = useStore((state) => state.setCurrentPage);
+  //const setCurrentPage = useStore((state) => state.setCurrentPage);
 
   // функция обновить поиск и страницу (сброс на первую страницу)
   function handleSearch(value: string) {
@@ -22,7 +22,7 @@ export const usePeopleSearch = () => {
     }*/
 
     setSearchValue(value);
-    setCurrentPage(1);
+    //setCurrentPage(1);
   }
 
   return {
