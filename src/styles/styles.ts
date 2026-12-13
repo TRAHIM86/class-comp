@@ -39,7 +39,8 @@ export const title_item =
 
 export const result_item = 'border-1 border-yellow-300 p-1 flex flex-row gap-2';
 
-export const dotsBlock = 'flex flex-row items-center gap-2 h-4';
+export const dotsBlock =
+  'fixed inset-0 z-[100] flex flex-row items-center justify-center gap-2 bg-black';
 
 export const dotLoad = 'h-4 w-4 transition-all duration-100 bg-yellow-300';
 
