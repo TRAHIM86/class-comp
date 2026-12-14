@@ -19,6 +19,7 @@ import { ErrorResponse } from '../error/errorResponse';
 import { useTranslations } from 'next-intl';
 import { Hero } from '@/src/types';
 import { Link } from '@/i18n/navigation';
+import { UpdateHeroData } from './updateHeroData';
 
 export const HeroData = ({
   heroData,
@@ -38,6 +39,9 @@ export const HeroData = ({
   //const searchStr = searchParams.get('search') || '';
 
   const t = useTranslations('HeroData');
+
+  // вытащитть id героя для refetch
+  const heroId = heroData?.url.split('/').filter(Boolean).pop() || '';
 
   /*const {
     data: heroData,
@@ -86,6 +90,7 @@ export const HeroData = ({
               <Btn btnText={t('hideHero')} disabled={false} />
             </Link>
             <Btn btnText={t('updateHero')} disabled={false} />
+            <UpdateHeroData heroId={heroId} />
           </div>
         </div>
       )}
