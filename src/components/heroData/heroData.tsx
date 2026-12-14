@@ -89,7 +89,7 @@ export const HeroData = ({
             >
               <Btn btnText={t('hideHero')} disabled={false} />
             </Link>
-            <Btn btnText={t('updateHero')} disabled={false} />
+
             <UpdateHeroData heroId={heroId} />
           </div>
         </div>

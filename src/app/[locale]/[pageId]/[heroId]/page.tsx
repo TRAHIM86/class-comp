@@ -36,7 +36,9 @@ export default async function Page({
   // dehydrate - функция преобразует queryClient в нужный формат
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <HeroData heroData={heroData} currentPage={pageId || '1'} />
+      <div className="flex items-center justify-center min-h-screen">
+        <HeroData heroData={heroData} currentPage={pageId || '1'} />
+      </div>
     </HydrationBoundary>
   );
 }
