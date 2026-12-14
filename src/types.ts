@@ -13,6 +13,7 @@ export interface BtnProps extends ChildProps {
   onClickFunc?: () => void;
   disabled?: boolean;
   btnText?: string;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 // тип героя
