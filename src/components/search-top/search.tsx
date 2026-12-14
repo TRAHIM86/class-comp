@@ -3,10 +3,11 @@ import { Btn } from '../../ui/btn';
 import { InputSearch } from '../../ui/inputSearch';
 import type { SearchProps } from '../../types';
 import { useStore } from '../../store/store';
-import { useRouter } from 'next/navigation';
+//import { useRouter } from 'next/navigation';
 
 // библиотечный хук для переводов с использ локали
 import { useTranslations } from 'next-intl';
+import { searchHeroesAction } from '@/src/actions/searchActionServer';
 
 export const Search = ({ onClickFunc, disabled }: SearchProps) => {
   //const currentPage = useStore((state) => state.currentPage);
@@ -16,7 +17,7 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
   // согласно старого задания. НЕ убирал
   const setInputValue = useStore((state) => state.setInputValue);
 
-  const navigate = useRouter();
+  //const navigate = useRouter();
 
   // получить группу из словаря
   const t = useTranslations('Search');
@@ -31,7 +32,7 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
     <section className={search_sec} data-testid="search-section">
       <form
         className={search_form}
-        onSubmit={(e) => e.preventDefault()}
+        action={searchHeroesAction}
         data-testid="form"
       >
         <div className="w-1/2">
@@ -44,8 +45,8 @@ export const Search = ({ onClickFunc, disabled }: SearchProps) => {
             disabled={disabled}
             onClickFunc={() => {
               onClickFunc(inputValue);
-              navigate.push(`/1?search=${inputValue}`);
             }}
+            type="submit"
           />
         </div>
       </form>
