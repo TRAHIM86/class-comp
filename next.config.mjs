@@ -11,13 +11,11 @@ const isProd = process.env.NODE_ENV === 'production';
 const repoName = '/class-comp';
 
 const nextConfig = {
-  distDir: './dist',
-
+  //distDir: './dist',
   // basePath для прод или пустой для http://localhost:3000/
-  basePath: isProd ? repoName : '',
-
+  //basePath: isProd ? repoName : '',
   // тоже самое для ассестов, чтобы найти по адресу
-  assetPrefix: isProd ? repoName : '',
+  //assetPrefix: isProd ? repoName : '',
 };
 
 // createNextIntlPlugin - функия обертка. Получает конфиг
