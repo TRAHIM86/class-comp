@@ -1,0 +1,45 @@
+{
+  "Navigation": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "theme-light": "LIGHT",
+    "theme-dark": "DARK",
+    "lang": "RU"
+  },
+
+  "Search": {
+    "button": "search"
+  },
+
+  "Result": {
+    "hero": "HERO",
+    "updateData": "UPDATE"
+  },
+
+  "DownloadHeroes": {
+    "selectedHeroes": "Selected heroes",
+    "clear": "CLEAR",
+    "load": "LOAD"
+  },
+
+  "HeroData": {
+    "hideHero": "HIDE",
+    "updateHero": "UPDATE"
+  },
+
+  "ErrorBlock": {
+    "renderError": "RENDER ERROR",
+    "error404": "404 ERROR (!RESPONSE.OK)",
+    "errorNetwork": "NETWORK ERROR (CATCH)"
+  },
+
+  "AboutPage": {
+    "infoAbout": "INFORMATION ABOUT",
+    "autor": "Pavel Trahimchyk",
+    "link": "Link to task"
+  },
+
+  "notFoundPage404": {
+    "home": "Back to home"
+  }
+}

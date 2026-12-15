@@ -1,0 +1,45 @@
+{
+  "Navigation": {
+    "home": "ГЛАВНАЯ",
+    "about": "О НАС",
+    "theme-light": "СВЕТЛАЯ",
+    "theme-dark": "ТЁМНАЯ",
+    "lang": "EN"
+  },
+
+  "Search": {
+    "button": "ПОИСК"
+  },
+
+  "Result": {
+    "hero": "ГЕРОЙ",
+    "updateData": "ОБНОВИТЬ"
+  },
+
+  "DownloadHeroes": {
+    "selectedHeroes": "Выбранные герои",
+    "clear": "ОЧИСТИТЬ",
+    "load": "ЗАГРУЗИТЬ"
+  },
+
+  "HeroData": {
+    "hideHero": "СКРЫТЬ",
+    "updateHero": "ОБНОВИТЬ"
+  },
+
+  "ErrorBlock": {
+    "renderError": "ОШИБКА РЕНДЕРА",
+    "error404": "НЕТ ОТВЕТА СЕРВЕРА",
+    "errorNetwork": "СЕТЕВАЯ ОШИБКА"
+  },
+
+  "AboutPage": {
+    "infoAbout": "ИНФОРМАЦИЯ О НАС",
+    "autor": "Павел Трахимчик",
+    "link": "Ссылка на задание"
+  },
+
+  "notFoundPage404": {
+    "home": "Вернуться на главную"
+  }
+}
